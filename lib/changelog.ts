@@ -19,6 +19,14 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: "1.7.1",
+    date: "2026-11-28",
+    title: "Security updates",
+    changes: [
+      { kind: "fixed", text: "Security updates." },
+    ],
+  },
+  {
     version: "1.7.0",
     date: "2026-11-16",
     title: "What's New & Suggestions",
