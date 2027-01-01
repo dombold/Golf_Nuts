@@ -164,6 +164,25 @@ export default async function DashboardPage() {
           </div>
         )}
       </div>
+
+      {/* Suggestions — short version of the Guide's "Suggestions & Contributing" section */}
+      <section
+        aria-labelledby="suggestions-heading"
+        className="bg-white rounded-xl border border-fairway-100 shadow-sm p-4"
+      >
+        <h2 id="suggestions-heading" className="text-lg font-bold text-fairway-900">
+          <span aria-hidden="true">💡</span> Got a suggestion?
+        </h2>
+        <p className="text-sm text-gray-600 mt-1">
+          Share an idea or report a problem, and vote for the changes you&apos;d most like to see.
+        </p>
+        <Link
+          href="/suggestions"
+          className="mt-3 inline-block px-3 py-2 bg-fairway-700 text-white rounded-lg text-sm font-semibold hover:bg-fairway-800 active:bg-fairway-900 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fairway-500 focus-visible:ring-offset-2"
+        >
+          Make a suggestion →
+        </Link>
+      </section>
     </div>
   );
 }
