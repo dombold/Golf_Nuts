@@ -25,7 +25,7 @@ self.addEventListener("push", (event) => {
       body: data.body,
       icon: "/golf_nuts_badge.jpg",
       badge: "/golf_nuts_badge.jpg",
-      data: { tournamentId: data.tournamentId },
+      data: { tournamentId: data.tournamentId, url: data.url },
       // Only invitations get Accept / Decline; other notifications (e.g. a new poll) just open the event
       actions:
         data.kind === "invite" || !data.kind
@@ -40,10 +40,12 @@ self.addEventListener("push", (event) => {
 
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
-  const { tournamentId } = event.notification.data || {};
-  if (!tournamentId) return;
+  const { tournamentId, url: path } = event.notification.data || {};
+  // Event notifications open the event; others (e.g. a new suggestion) say which page to open
+  const url = tournamentId ? `/tournaments/${tournamentId}` : path;
+  if (!url) return;
 
-  if (event.action === "accept" || event.action === "decline") {
+  if (tournamentId && (event.action === "accept" || event.action === "decline")) {
     const status = event.action === "accept" ? "ACCEPTED" : "DECLINED";
     event.waitUntil(
       fetch(`/api/tournaments/${tournamentId}/invitations`, {
@@ -58,7 +60,6 @@ self.addEventListener("notificationclick", (event) => {
       self.clients
         .matchAll({ type: "window", includeUncontrolled: true })
         .then((clientList) => {
-          const url = `/tournaments/${tournamentId}`;
           for (const client of clientList) {
             if ("focus" in client) {
               client.navigate(url);

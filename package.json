@@ -1,6 +1,6 @@
 {
   "name": "golf-nuts",
-  "version": "1.7.2",
+  "version": "1.7.3",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -45,9 +45,9 @@
     "brace-expansion": "1.1.21",
     "nodemailer": "$nodemailer",
     "deepmerge-ts": "^8.0.2",
-    "mysql2": "^3.24.4",
+    "mysql2": "^3.27.0",
     "@typescript-eslint/typescript-estree": {
-      "minimatch": "^11.0.1"
+      "minimatch": "^11.0.25"
     }
   },
   "devDependencies": {

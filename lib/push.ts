@@ -14,10 +14,13 @@ function getWebPush() {
 
 interface PushPayload {
   /** The service worker adds Accept / Decline buttons only to invitations */
-  kind: "invite" | "poll";
+  kind: "invite" | "poll" | "suggestion";
   title: string;
   body: string;
-  tournamentId: string;
+  /** Tapping the notification opens this event… */
+  tournamentId?: string;
+  /** …or this in-app path, when it isn't about an event */
+  url?: string;
 }
 
 /** Send a notification to every device the user has subscribed; drops expired subscriptions. */
@@ -81,4 +84,22 @@ export async function sendTournamentPollNotification(
     body: `${organiserName} asked: “${notificationNote(question)}” Tap to vote in "${tournamentName}".`,
     tournamentId,
   });
+}
+
+/** Tell every administrator (except the author) that a member has posted a suggestion. */
+export async function sendSuggestionNotification(authorId: string, authorName: string, title: string) {
+  const admins = await prisma.user.findMany({
+    where: { isAdmin: true, isGuest: false, id: { not: authorId } },
+    select: { id: true },
+  });
+  return Promise.allSettled(
+    admins.map(({ id }) =>
+      sendToUser(id, {
+        kind: "suggestion",
+        title: "Golf Nuts — New suggestion",
+        body: `${authorName} suggested: “${notificationNote(title)}”`,
+        url: "/suggestions",
+      })
+    )
+  );
 }

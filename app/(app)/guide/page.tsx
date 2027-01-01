@@ -1172,7 +1172,13 @@ export default async function GuidePage() {
               1.7.0, so players can read about it in What&apos;s New) or{" "}
               <span className="font-semibold">Not planned</span>, then tap{" "}
               <span className="font-semibold">Save</span>. You can also edit or delete any suggestion
-              or comment — tidy duplicates by keeping the one with the most votes.
+              or comment — tidy duplicates by keeping the one with the most votes. You&apos;ll get a
+              push notification when a member posts a new one, on any device where you&apos;ve turned
+              on <span className="font-semibold">Tournament invitations</span> in your{" "}
+              <Link href="/profile" className="text-fairway-700 underline">
+                Profile
+              </Link>
+              .
             </p>
             <p>
               <span className="font-semibold text-fairway-900">Organiser powers everywhere</span> —
